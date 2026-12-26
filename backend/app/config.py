@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 20
     openai_api_key: Optional[str] = None
     openai_base_url: Optional[str] = None   # e.g. http://litellm:4000
-    openai_model: str = "gpt-4o"            # e.g. claude-sonnet-4-6, gpt-4o
+    openai_model: str = "gpt-6.2-sol"       # any vision model behind an OpenAI-compatible API
     auth_password: Optional[str] = None
     auth_secret_key: Optional[str] = None
     api_key: Optional[str] = None

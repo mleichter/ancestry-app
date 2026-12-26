@@ -167,11 +167,16 @@ async def test_extract_from_document_calls_openai(monkeypatch):
         mock_cls.return_value = mock_client
         with patch("app.services.ai_extractor.get_settings") as mock_cfg:
             mock_cfg.return_value.openai_api_key = "sk-test"
+            mock_cfg.return_value.openai_model = "gpt-6.2-sol"
             result = await extract_from_document(_make_image(), "image/jpeg")
 
     assert result.document_type == "passport"
     assert result.fields["first_name"].value == "Anna"
-    assert mock_create.called
+    kwargs = mock_create.call_args.kwargs
+    assert kwargs["model"] == "gpt-6.2-sol"
+    # reasoning models reject max_tokens and count their reasoning against the limit
+    assert "max_tokens" not in kwargs
+    assert kwargs["max_completion_tokens"] >= 4000
 
 from app.services.ai_extractor import _detect_face_bbox
 

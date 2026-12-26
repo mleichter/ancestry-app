@@ -20,7 +20,7 @@ A self-hosted family tree application for managing biographical data, relationsh
 - **Toast notifications** — non-blocking error and success feedback throughout the UI
 - **Dark mode** — automatic via system preference
 - **Authentication** — single-user password login with JWT (httpOnly `SameSite=Strict` cookie); optional — app runs open if `AUTH_PASSWORD` is not set
-- **AI document extraction** — upload a passport or ID card to extract person fields via GPT-4o; portrait crops use MediaPipe BlazeFace face detection for accurate framing
+- **AI document extraction** — upload a passport or ID card to extract person fields via a vision model; portrait crops use MediaPipe BlazeFace face detection for accurate framing
 
 ## Tech Stack
 
@@ -32,7 +32,7 @@ A self-hosted family tree application for managing biographical data, relationsh
 | Visualisation | React Flow (graph) + D3.js v7 (hierarchical tree) |
 | Media | Pillow (thumbnails), PyMuPDF (PDF rendering) |
 | Face detection | MediaPipe 0.10 BlazeFace (portrait crops) |
-| AI extraction | OpenAI / LiteLLM — GPT-4o or compatible (optional) |
+| AI extraction | OpenAI / LiteLLM — GPT-6.2 Sol or compatible (optional) |
 | Container | Docker + Docker Compose |
 
 ## Setup
@@ -67,13 +67,13 @@ AUTH_PASSWORD=your_login_password
 AUTH_SECRET_KEY=your_jwt_signing_secret   # generate with: openssl rand -hex 32
 ```
 
-To enable AI document extraction (requires a GPT-4o-compatible API):
+To enable AI document extraction (requires an OpenAI-compatible API with a vision model):
 
 ```env
 OPENAI_API_KEY=sk-...
 # Optional: point at a LiteLLM proxy or other OpenAI-compatible endpoint
 OPENAI_BASE_URL=http://your-litellm:4000
-OPENAI_MODEL=gpt-4o                        # default; also accepts claude-sonnet-4-6 etc.
+OPENAI_MODEL=gpt-6.2-sol                   # default; any vision model works
 ```
 
 ### 3. Start the application
@@ -112,7 +112,7 @@ Mounts source files and enables hot reload for both backend and frontend. The ba
 | `API_KEY` | — | Static Bearer token for API/MCP access (optional) |
 | `OPENAI_API_KEY` | — | API key for AI document extraction (optional) |
 | `OPENAI_BASE_URL` | OpenAI | Override API base URL (e.g. LiteLLM proxy) |
-| `OPENAI_MODEL` | `gpt-4o` | Model used for extraction |
+| `OPENAI_MODEL` | `gpt-6.2-sol` | Model used for extraction |
 | `MEDIA_STORAGE_PATH` | `/data/media` | Where uploaded files are stored |
 | `MAX_UPLOAD_SIZE_MB` | `20` | Maximum file upload size |
 

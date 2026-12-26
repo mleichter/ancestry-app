@@ -21,6 +21,8 @@ PERSON_FIELDS = [
     "nationality", "origin", "occupations", "biography",
 ]
 DATE_FIELDS = {"date_of_birth", "date_of_death"}
+# Includes the hidden reasoning tokens of newer models, so far above the ~600 tokens of the JSON itself.
+_MAX_COMPLETION_TOKENS = 8000
 VALID_CONFIDENCES = {"high", "medium", "low", "none"}
 
 _MONTH_NAMES = {
@@ -249,7 +251,7 @@ async def extract_from_document(image_bytes: bytes, mime_type: str) -> Extractio
     response = await client.chat.completions.create(
         model=settings.openai_model,
         response_format={"type": "json_object"},
-        max_tokens=1500,
+        max_completion_tokens=_MAX_COMPLETION_TOKENS,
         messages=[{
             "role": "user",
             "content": [
