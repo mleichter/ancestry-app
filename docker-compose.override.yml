@@ -10,9 +10,9 @@ services:
     volumes:
       - ./backend:/app
     environment:
-      OPENAI_API_KEY: "sk-bzfasUbS_iiFKzZ2msuVYA"       # set your LiteLLM key here
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: "http://192.168.178.20:4000"      # e.g. http://litellm:4000
-      OPENAI_MODEL: "gpt-4o"  # e.g. claude-sonnet-4-6
+      OPENAI_MODEL: "gpt-6.2-sol"
       AUTH_PASSWORD: "${AUTH_PASSWORD}"
       AUTH_SECRET_KEY: "${AUTH_SECRET_KEY}"
       API_KEY: "${API_KEY}"
